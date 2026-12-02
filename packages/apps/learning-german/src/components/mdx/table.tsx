@@ -1,6 +1,6 @@
 import { type ComponentProps, type CSSProperties, Fragment, type ReactNode } from "react";
 import { cn } from "#/lib/utils.ts";
-import { renderRich } from "./example.tsx";
+import { renderRich } from "./rich-text.tsx";
 
 /** Lets wide lesson tables scroll sideways on phones instead of breaking the page layout. */
 export function ScrollableTable(props: ComponentProps<"table">) {

@@ -5,6 +5,7 @@ import { Callout } from "./callout.tsx";
 import { Example, ExampleList } from "./example.tsx";
 import { Footnote } from "./footnote.tsx";
 import { LessonPage, LessonPages } from "./lesson-pages.tsx";
+import { RichListItem, RichParagraph } from "./rich-text.tsx";
 import { GenderedTable, GridTable, ScrollableTable } from "./table.tsx";
 
 const components: MDXComponents = {
@@ -19,6 +20,8 @@ const components: MDXComponents = {
   GenderedTable,
   LessonPages,
   LessonPage,
+  p: RichParagraph,
+  li: RichListItem,
 };
 
 /** Referenced by @mdx-js/rollup (providerImportSource) so every .mdx file gets these components. */
