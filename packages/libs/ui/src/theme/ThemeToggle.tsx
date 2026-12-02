@@ -36,11 +36,13 @@ const applyThemeMode = (mode: ThemeMode) => {
 
 export function ThemeToggle() {
   const [mode, setMode] = useState<ThemeMode>('auto')
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     const initialMode = getInitialMode()
     setMode(initialMode)
     applyThemeMode(initialMode)
+    setMounted(true)
   }, [])
 
   useEffect(() => {
@@ -61,6 +63,12 @@ export function ThemeToggle() {
     setMode(next)
     applyThemeMode(next)
     window.localStorage.setItem('theme', next)
+  }
+
+  // Render the rail only once the saved mode is known, so it mounts already
+  // positioned and never animates from the default 'auto' position on refresh.
+  if (!mounted) {
+    return <div className="size-8 shrink-0" aria-hidden />
   }
 
   return <ThemePickerRail mode={mode} onSelect={selectMode} />
